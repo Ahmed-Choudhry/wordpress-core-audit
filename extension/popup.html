@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordPress Core Audit</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.mjs" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <img src="icons/icon-48.png" alt="" width="38" height="38">
+    <div class="identity">
+      <h1>WordPress Core Audit</h1>
+      <p id="site">Current tab</p>
+    </div>
+    <button id="demo" class="masthead-button" type="button">Try demo</button>
+  </header>
+
+  <main>
+    <section class="version-card" aria-labelledby="version-heading">
+      <div class="section-title">
+        <h2 id="version-heading">Core version</h2>
+        <span id="provenance" class="tag">Inspecting</span>
+      </div>
+      <p id="version" class="version" aria-live="polite">Reading page…</p>
+      <p id="version-note" class="support">Checking the visible metadata in this tab.</p>
+      <p id="signals" class="signals" hidden></p>
+      <p id="asset-note" class="signals" hidden>WordPress-style assets include a <code>?ver=</code> parameter. This value can be set per asset. The advisory report needs a core release from the generator tag or an administrator.</p>
+      <details id="manual">
+        <summary>Enter an administrator-verified version</summary>
+        <form id="version-form" novalidate>
+          <label for="manual-version">Version from Site Health or <code>wp core version</code></label>
+          <div class="form-row">
+            <input id="manual-version" placeholder="e.g. 6.9.4" maxlength="19" autocomplete="off" spellcheck="false" aria-describedby="version-error" required>
+            <button class="primary" type="submit">Check</button>
+          </div>
+          <p id="version-error" class="input-error" role="alert" hidden></p>
+        </form>
+      </details>
+    </section>
+
+    <section id="report" class="report" aria-labelledby="report-heading" hidden>
+      <div class="section-title report-title">
+        <h2 id="report-heading">Published advisories</h2>
+        <div class="report-actions">
+          <button id="refresh" type="button" hidden>Refresh data</button>
+          <button id="export" type="button" hidden>Export report</button>
+        </div>
+      </div>
+      <p id="report-status" class="support" role="status"></p>
+      <div id="totals" class="totals" hidden>
+        <div><strong id="total-count">0</strong><span>Matches</span></div>
+        <div><strong id="priority-count">0</strong><span>High or critical</span></div>
+        <div><strong id="conditional-count">0</strong><span>Conditional</span></div>
+      </div>
+      <div id="release" class="release" hidden></div>
+      <div id="filters" class="filters" hidden>
+        <label class="visually-hidden" for="search">Filter by CVE or weakness</label>
+        <input id="search" type="search" placeholder="Filter by CVE or weakness">
+        <label class="visually-hidden" for="severity">Filter by severity</label>
+        <select id="severity">
+          <option value="all">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+          <option value="none">None</option>
+          <option value="unrated">Unrated</option>
+        </select>
+      </div>
+      <p id="filter-status" class="filter-status" role="status" hidden></p>
+      <ul id="findings" class="findings" aria-label="Matching CVEs" hidden></ul>
+      <div id="sources" class="source-box" hidden>
+        <p id="nvd-source"></p>
+        <p id="wp-source"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Covers published WordPress core CVEs with NVD version criteria. Site configuration, plugins, and themes are outside this report.</p>
+    <p class="footer-links"><a href="https://wordpress.org/news/category/security/" target="_blank" rel="noreferrer">WordPress security releases</a><a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noreferrer">NVD methodology</a></p>
+    <p>This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+  </footer>
+</body>
+</html>
